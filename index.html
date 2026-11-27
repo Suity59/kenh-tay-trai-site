@@ -12,7 +12,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/SVN-Recoleta%20Bold.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="fonts/SVN-Gilroy%20Regular.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=55">
+<link rel="stylesheet" href="css/styles.css?v=56">
 </head>
 <body>
 
@@ -27,8 +27,7 @@
       <a href="#chuong-trinh">Lộ trình</a>
       <a href="#he-thong-ai">Hệ thống AI</a>
       <a href="#quy-trinh">Câu hỏi</a>
-      <a href="#hoc-phi">Học phí</a>
-      <a class="btn btn--mint btn--sm" href="#hoc-phi">Đăng ký</a>
+      <a class="btn btn--mint btn--sm" href="#dang-ky">Đăng ký cohort</a>
     </nav>
   </div>
   <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
@@ -55,7 +54,7 @@
           </p>
 
           <div class="hero__actions">
-            <a class="btn btn--mint" href="#hoc-phi">Chọn gói học của bạn</a>
+            <a class="btn btn--mint" href="#dang-ky">Đăng ký cohort tiếp theo</a>
             <a class="btn btn--outline" href="#chuong-trinh">Xem lộ trình</a>
           </div>
         </div>
@@ -259,7 +258,7 @@
           và vai trò diễn giả.
         </p>
 
-        <a class="btn btn--mint story__cta" href="#hoc-phi">Thay đổi cuộc sống của bạn ngay</a>
+        <a class="btn btn--mint story__cta" href="#dang-ky">Thay đổi cuộc sống của bạn ngay</a>
       </div>
 
     </div>
@@ -1040,7 +1039,7 @@
       </div>
 
       <div class="aikit__cta reveal">
-        <a class="btn btn--mint" href="#hoc-phi">Đăng ký để nhận bộ hệ thống <span aria-hidden="true">→</span></a>
+        <a class="btn btn--mint" href="#dang-ky">Đăng ký để nhận bộ hệ thống <span aria-hidden="true">→</span></a>
         <p>Dành riêng cho học viên Kênh Tay Trái, đi cùng phần tích hợp AI ở giai đoạn Gieo Hạt.</p>
       </div>
 
@@ -1048,7 +1047,8 @@
   </section>
 
   <!-- ============================ 8. HỌC PHÍ (3 gói) ============================ -->
-  <section class="section pricing bg-ivory" id="hoc-phi">
+  <!-- Tạm ẩn 27/11/2026: quay lại flow phỏng vấn trước khi học (form #dang-ky) -->
+  <section class="section pricing bg-ivory" id="hoc-phi" hidden>
     <div class="container">
       <div class="pricing__head reveal">
         <p class="eyebrow eyebrow--center">Học phí</p>
@@ -1137,9 +1137,63 @@
     </div>
   </section>
 
-  <!-- ============================ 9. CÂU HỎI ============================ -->
-  <section class="section apply bg-white" id="quy-trinh">
+  <!-- ============================ 7. QUY TRÌNH + FAQ ============================ -->
+  <section class="section apply bg-ivory" id="quy-trinh">
     <div class="container apply__grid">
+
+      <div class="apply__col reveal">
+        <p class="eyebrow">Bước tiếp theo</p>
+        <h2 class="apply__title">
+          Bạn có <span class="mark mark--underline">phù hợp</span> với Kênh tay trái?
+        </h2>
+        <p class="apply__intro">
+          Mỗi cohort có giới hạn số lượng, để coaching hiệu quả và nhóm
+          nhỏ không bị quá tải.
+        </p>
+
+        <ol class="apply__steps" data-reveal-group>
+          <li>
+            <b>1</b>
+            <div>
+              <h3>Điền form</h3>
+              <p>
+                Hai phút. Một khảo sát ngắn về thế mạnh, mục tiêu, và lợi thế
+                "unfair advantage" của bạn khi xây dựng thương hiệu cá nhân.
+                Bạn chưa cần có sẵn kênh, ý tưởng, hay kinh nghiệm — đây sẽ là
+                quá trình giúp mình hiểu thêm về bạn và lộ trình xây dựng
+                thương hiệu phù hợp nhất.
+              </p>
+            </div>
+          </li>
+          <li>
+            <b>2</b>
+            <div>
+              <h3>Đặt lịch meeting</h3>
+              <p>
+                Nếu bạn phù hợp với Kênh Tay Trái, bạn sẽ nhận email đặt lịch
+                cho buổi meeting đầu tiên — nơi mình và bạn sẽ cùng thảo luận
+                sâu hơn về mục tiêu xây dựng thương hiệu, và nguồn thu nhập
+                phù hợp nhất để bạn phát triển.
+              </p>
+            </div>
+          </li>
+          <li>
+            <b>3</b>
+            <div>
+              <h3>Cùng quyết định</h3>
+              <p>
+                Một buổi trò chuyện cuối cùng — để cả hai cùng chắc chắn: bạn
+                phù hợp với Kênh Tay Trái, và Kênh Tay Trái phù hợp với bạn.
+                Nếu đúng, bạn chính thức trở thành một phần của Kênh Tay Trái
+                và bắt đầu hành trình xây dựng nguồn thu nhập thứ hai của
+                mình.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <a class="btn btn--dark apply__cta" href="#dang-ky">Bắt đầu đăng ký <span aria-hidden="true">→</span></a>
+      </div>
 
       <div class="apply__col reveal">
         <p class="eyebrow">Câu hỏi thường gặp</p>
@@ -1148,17 +1202,14 @@
           Không thấy câu hỏi của bạn ở đây? Nhắn trực tiếp cho mình trên
           Discord, mình sẽ trả lời trong vòng một ngày.
         </p>
-        <a class="btn btn--dark apply__cta" href="#hoc-phi">Xem lại ba gói học <span aria-hidden="true">→</span></a>
-      </div>
 
-      <div class="apply__col reveal">
         <div class="apply__faq">
 
-          <button class="apply__q is-active" data-faq="8">
+          <button class="apply__q" data-faq="8" hidden>
             <span>Đăng ký qua YouTube Member thế nào?</span>
             <b aria-hidden="true">+</b>
           </button>
-          <div class="apply__a is-active" data-faq-a="8">
+          <div class="apply__a" data-faq-a="8" hidden>
             <div class="apply__a-inner">
               <p>
                 Bạn bấm "Tham gia YouTube Member" ở bảng trên rồi chọn bậc: 40.000đ/tháng mở gói
@@ -1169,11 +1220,11 @@
             </div>
           </div>
 
-          <button class="apply__q" data-faq="1">
+          <button class="apply__q is-active" data-faq="1">
             <span>Mỗi tuần cần bỏ ra bao nhiêu thời gian?</span>
             <b aria-hidden="true">+</b>
           </button>
-          <div class="apply__a" data-faq-a="1">
+          <div class="apply__a is-active" data-faq-a="1">
             <div class="apply__a-inner">
               <p>
                 Phần lớn học viên dành khoảng 5–10 tiếng mỗi tuần cho việc xây
@@ -1270,7 +1321,7 @@
         <em class="final__em">Ba tháng nữa</em>, kênh tay trái có thể trở thành
         <span class="mark mark--underline">nguồn thu thứ hai ổn định</span> của bạn.
       </h2>
-      <a class="btn btn--mint" href="#hoc-phi">Chọn gói học của bạn</a>
+      <a class="btn btn--mint" href="#dang-ky">Đăng ký cohort tiếp theo</a>
     </div>
   </section>
 
@@ -1286,7 +1337,6 @@
       <nav class="footer__nav" aria-label="Điều hướng chân trang">
         <a href="#ve-nam-anh">Về Nam Anh</a>
         <a href="#chuong-trinh">Lộ trình</a>
-        <a href="#hoc-phi">Học phí</a>
         <a href="#quy-trinh">Câu hỏi</a>
       </nav>
       <p class="footer__note">
@@ -1496,6 +1546,6 @@
 
 
 
-<script src="js/main.js?v=33" defer></script>
+<script src="js/main.js?v=34" defer></script>
 </body>
 </html>
