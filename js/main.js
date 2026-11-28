@@ -721,20 +721,37 @@ var HAS_IO = 'IntersectionObserver' in window;
 })();
 
 /* ------------------------------------------- HÀNH TRÌNH MỘT VIDEO (tour) */
-// Cuộn tới chặng nào thì khung ảnh bên phải đổi sang màn của chặng đó và
-// thanh chặng sáng lên. Bấm vào chặng trên thanh để cuộn tới chặng đó.
+// 28/11/2026: 6 chặng thành tab để trang bớt dài. Laptop: bấm chặng trên thanh,
+// cột trái đổi chữ, khung ảnh bên phải đổi màn. Điện thoại: vuốt ngang giữa các
+// chặng (scroll-snap), khung cao đúng bằng chặng đang xem.
 (function initJourney() {
   var root = document.querySelector('[data-jtour]');
   if (!root) return;
   var steps = [].slice.call(root.querySelectorAll('.jtour__step'));
   var pills = [].slice.call(root.querySelectorAll('.jtour__pill'));
   var shots = [].slice.call(root.querySelectorAll('.jtour__shot'));
-  var current = 1;
+  var track = root.querySelector('.jtour__steps');
+  var rail = root.querySelector('.jtour__rail');
+  var current = 0;
+  var isMob = function () { return window.innerWidth <= 900; };
+  var smooth = REDUCE_MOTION ? 'auto' : 'smooth';
+  root.classList.add('is-tabs');
+
+  function fitHeight() {
+    if (!track) return;
+    if (!isMob()) { track.style.height = ''; return; }
+    var s = steps[current - 1];
+    if (s) track.style.height = s.offsetHeight + 'px';
+  }
 
   function setActive(j) {
-    if (j === current) return;
+    if (j === current || !steps[j - 1]) return;
     current = j;
-    steps.forEach(function (s) { s.classList.toggle('is-active', +s.dataset.j === j); });
+    steps.forEach(function (s) {
+      var on = +s.dataset.j === j;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
     shots.forEach(function (s) { s.classList.toggle('is-on', +s.dataset.j === j); });
     pills.forEach(function (p) {
       var n = +p.dataset.j;
@@ -743,50 +760,79 @@ var HAS_IO = 'IntersectionObserver' in window;
       p.setAttribute('aria-current', n === j ? 'step' : 'false');
     });
     var pill = pills[j - 1];
-    if (pill && window.innerWidth <= 900 && pill.scrollIntoView) {
-      var rail = pill.parentElement.parentElement;
-      rail.scrollTo({ left: pill.parentElement.offsetLeft - 16, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+    if (pill && rail && rail.scrollWidth > rail.clientWidth) {
+      rail.scrollTo({ left: pill.parentElement.offsetLeft - 16, behavior: smooth });
+    }
+    fitHeight();
+  }
+
+  function go(j, bringRailIntoView) {
+    setActive(j);
+    if (isMob() && track) track.scrollTo({ left: (j - 1) * track.clientWidth, behavior: smooth });
+    if (bringRailIntoView && rail) {
+      var nav = document.getElementById('nav');
+      var r = rail.getBoundingClientRect();
+      var navH = nav ? nav.offsetHeight : 68;
+      if (r.top < navH || r.top > window.innerHeight * 0.5) {
+        window.scrollTo({ top: r.top + window.scrollY - navH - 8, behavior: smooth });
+      }
     }
   }
 
-  // Căn khung ảnh giữa vùng nhìn (dưới menu + thanh chặng) và đặt "đường kích hoạt"
-  // đúng tâm khung: chặng nào có khối chữ chạm đường này thì thành chặng đang xem.
-  var stage = root.querySelector('.jtour__stage');
-  var rail = root.querySelector('.jtour__rail');
-  var io = null;
-  function layout() {
-    if (!stage || window.innerWidth <= 900) { if (io) io.disconnect(); io = null; return; }
-    var nav = document.getElementById('nav');
-    var top0 = (nav ? nav.offsetHeight : 68) + (rail ? rail.offsetHeight : 62);
-    var H = stage.offsetHeight;
-    var free = window.innerHeight - top0;
-    var top = top0 + Math.max(12, (free - H) / 2);
-    stage.style.top = top + 'px';
-    if (!HAS_IO) return;
-    var line = Math.round(top + H / 2);
-    if (io) io.disconnect();
-    io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) setActive(+e.target.dataset.j); });
-    }, { rootMargin: '-' + line + 'px 0px -' + Math.max(0, window.innerHeight - line - 2) + 'px 0px' });
-    steps.forEach(function (s) { io.observe(s.querySelector('.jtour__body')); });
-  }
-  steps.forEach(function (s) { s.querySelector('.jtour__body').dataset.j = s.dataset.j; });
-  var t = 0;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(layout, 120); }, { passive: true });
-  var firstImg = stage && stage.querySelector('img');
-  if (firstImg && !firstImg.complete) firstImg.addEventListener('load', layout);
-  layout();
+  // Nút "Chặng tiếp" cuối mỗi chặng (trừ chặng cuối).
+  steps.forEach(function (s, i) {
+    if (!steps[i + 1] || !pills[i + 1]) return;
+    var label = pills[i + 1].querySelector('span');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'jtour__next';
+    b.innerHTML = 'Chặng tiếp: ' + (label ? label.textContent : '') + ' <span aria-hidden="true">→</span>';
+    b.addEventListener('click', function () { go(i + 2, true); });
+    s.querySelector('.jtour__body').appendChild(b);
+  });
 
   pills.forEach(function (p) {
-    p.addEventListener('click', function () {
-      var step = steps[+p.dataset.j - 1];
-      if (!step) return;
-      var body = step.querySelector('.jtour__body');
-      var r = body.getBoundingClientRect();
-      var line = stage && window.innerWidth > 900 ? parseFloat(stage.style.top) + stage.offsetHeight / 2 : window.innerHeight * 0.4;
-      var y = r.top + window.scrollY + r.height / 2 - line;
-      window.scrollTo({ top: y, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
-    });
+    p.addEventListener('click', function () { go(+p.dataset.j, false); });
   });
+  if (rail) {
+    rail.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var j = current + (e.key === 'ArrowRight' ? 1 : -1);
+      if (!steps[j - 1]) return;
+      e.preventDefault();
+      go(j, false);
+      pills[j - 1].focus();
+    });
+  }
+
+  // Vuốt trên điện thoại: dừng ở chặng nào thì thanh chặng sáng chặng đó.
+  if (track) {
+    var st = 0;
+    track.addEventListener('scroll', function () {
+      if (!isMob()) return;
+      clearTimeout(st);
+      st = setTimeout(function () {
+        setActive(Math.round(track.scrollLeft / track.clientWidth) + 1);
+      }, 60);
+    }, { passive: true });
+  }
+
+  // Ảnh tải muộn làm chặng cao lên: cập nhật lại chiều cao khung.
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function () { fitHeight(); });
+    steps.forEach(function (s) { ro.observe(s); });
+  } else {
+    root.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', fitHeight); });
+  }
+  var t = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      if (isMob() && track) track.scrollLeft = (current - 1) * track.clientWidth;
+      fitHeight();
+    }, 120);
+  }, { passive: true });
+
+  setActive(1);
 })();
 

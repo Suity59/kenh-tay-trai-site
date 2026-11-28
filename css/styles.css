@@ -2105,3 +2105,41 @@ a.tier__alt:hover{color:var(--fg-1);text-decoration-color:var(--fg-1);}
 .donate .btn[disabled]{opacity:.6;cursor:progress;}
 .donate__wait{background:var(--yellow);}
 .donate__go{margin-top:22px;}
+
+/* ==========================================================================
+   HÀNH TRÌNH MỘT VIDEO — dạng tab (28/11/2026)
+   Thay cuộn dọc 6 chặng (mỗi chặng ~78vh) bằng tab: laptop bấm chặng, điện
+   thoại vuốt ngang. JS gắn .is-tabs; không có JS thì vẫn là danh sách dọc cũ.
+   ========================================================================== */
+.jtour.is-tabs .jtour__rail{position:relative;top:auto;}
+.jtour.is-tabs .jtour__stage{position:relative;top:auto !important;}
+.jtour.is-tabs .jtour__step{min-height:0;}
+.jtour__next{
+  margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+  padding:9px 16px;border-radius:var(--r-pill);border:1.5px solid var(--fg-1);
+  font-size:0.875rem;font-weight:600;color:var(--fg-1);background:transparent;
+  transition:background-color .2s ease,color .2s ease;
+}
+.jtour__next:hover{background:var(--fg-1);color:#fff;}
+@keyframes jtourIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@media (min-width:901px){
+  .jtour.is-tabs .jtour__step:not(.is-active){display:none;}
+  .jtour.is-tabs .jtour__step{padding-top:clamp(0.5rem,2vw,1.5rem);}
+  .jtour.is-tabs .jtour__step.is-active .jtour__body{animation:jtourIn .45s var(--ease-out-soft) both;}
+}
+@media (max-width:900px){
+  .jtour.is-tabs .jtour__steps{
+    display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+    transition:height .35s var(--ease-out-soft);
+  }
+  .jtour.is-tabs .jtour__steps::-webkit-scrollbar{display:none;}
+  .jtour.is-tabs .jtour__step{
+    flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;
+    border-top:0;padding:1rem 0 0.25rem;
+  }
+  .jtour__next{order:3;}
+  /* minh hoạ đầu section: nhỏ lại để vào nội dung nhanh hơn */
+  .aikit__illus{max-width:140px;}
+  .aikit__head{gap:1.25rem;}
+}
